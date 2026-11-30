@@ -42,6 +42,14 @@ class AttachmentController(
         }
     }
 
+    @GetMapping("{id}/exists")
+    fun attachmentExists(
+        @PathVariable("id") id: String,
+    ): Boolean {
+        logger.debug("Attachment exists requested with id {}", id)
+        return attachmentService.attachmentExists(id)
+    }
+
     @PostMapping
     fun addAttachment(
         @RequestParam("file") file: MultipartFile,

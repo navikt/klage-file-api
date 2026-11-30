@@ -27,7 +27,7 @@ class KlageService {
         logger.debug("Getting klage with id {}", id)
 
         val blob = getGcsStorage().get(bucket, id.toPath())
-        if (blob == null || !blob.exists()) {
+        if (blob == null) {
             logger.warn("Klage not found: {}", id)
             throw FileNotFoundException()
         }
@@ -62,7 +62,7 @@ class KlageService {
                 }
             }
         }
-        val result = getGcsStorage().get(bucket, id.toPath())?.exists() ?: false
+        val result = getGcsStorage().get(bucket, id.toPath()) != null
 
         logger.debug("Klage saved, and id is {}", id)
 
