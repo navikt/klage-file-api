@@ -28,13 +28,15 @@ class AttachmentService {
         logger.debug("Getting attachment with id {}", id)
 
         val blob = getGcsStorage().get(bucket, id.toPath())
-        if (blob == null || !blob.exists()) {
+        if (blob == null) {
             logger.warn("Attachment not found: {}", id)
             throw FileNotFoundException()
         }
 
         return InputStreamResource(Channels.newInputStream(blob.reader()))
     }
+
+    fun attachmentExists(id: String): Boolean = getGcsStorage().get(bucket, id.toPath()) != null
 
     fun deleteAttachment(id: String): Boolean {
         logger.debug("Deleting attachment with id {}", id)
